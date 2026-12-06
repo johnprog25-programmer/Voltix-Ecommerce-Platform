@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltix | Tech Gadgets Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+<header class="nav">
+  <a href="#home" class="logo">Voltix</a>
+  <nav id="menu">
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#features">Why Voltix</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="cartBtn" class="icon-btn" aria-label="Open cart">Cart <span id="cartCount" class="badge">0</span></button>
+    <button id="burger" class="icon-btn burger" aria-label="Toggle menu">Menu</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Gear that keeps up with you.</h1>
+      <p>Headphones, watches, keyboards and more. Free delivery on orders over $100.</p>
+      <a href="#shop" class="btn">Shop now</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span>🎧</span><span>⌚</span><span>⌨️</span>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <h2>Shop all products</h2>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search products">
+      <select id="sort" aria-label="Sort products">
+        <option value="default">Sort: Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="name">Name: A to Z</option>
+      </select>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+    <p id="empty" class="empty" hidden>No products match your search. Try a different word or category.</p>
+  </section>
+
+  <section class="features" id="features">
+    <div><h3>Free delivery</h3><p>On every order over $100.</p></div>
+    <div><h3>Secure payment</h3><p>Your details stay protected.</p></div>
+    <div><h3>Easy returns</h3><p>30 days, no questions asked.</p></div>
+    <div><h3>24/7 support</h3><p>Real people, any time.</p></div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="news">
+    <h3>Get deals in your inbox</h3>
+    <form id="newsForm"><input id="newsEmail" type="email" placeholder="you@example.com" required><button class="btn">Subscribe</button></form>
+  </div>
+  <p>&copy; 2026 Voltix | Artist - John Gill | Build Your Empire In Silence</p>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="cart" id="cart" aria-label="Shopping cart">
+  <div class="cart-head"><h3>Your cart</h3><button id="closeCart" class="icon-btn">Close</button></div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-foot">
+    <div class="total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+    <button id="checkoutBtn" class="btn full">Checkout</button>
+    <button id="clearBtn" class="link-btn">Clear cart</button>
+  </div>
+</aside>
+
+<div class="modal" id="productModal" role="dialog" aria-modal="true"><div class="modal-box" id="productBox"></div></div>
+
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="icon-btn close" data-close>Close</button>
+    <div id="checkoutBody">
+      <h3>Checkout</h3>
+      <form id="checkoutForm" novalidate>
+        <label>Full name<input name="name" type="text"><small></small></label>
+        <label>Email<input name="email" type="email"><small></small></label>
+        <label>Phone<input name="phone" type="tel"><small></small></label>
+        <label>Address<textarea name="address" rows="2"></textarea><small></small></label>
+        <label>Payment method
+          <select name="pay"><option>Cash on delivery</option><option>Credit / debit card</option><option>Bank transfer</option></select>
+        </label>
+        <button class="btn full">Place order</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script2.js"></script>
+</body>
+</html>
